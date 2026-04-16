@@ -47,7 +47,7 @@ function get_doctor_availability_for_date($conn, $doctor_id, $date) {
     $query = "SELECT start_time, end_time, availability_type FROM doctor_availability
               WHERE doctor_id = ? AND day_of_week = ? AND availability_type = 'RECURRING' AND active = 1";
     $stmt = mysqli_prepare($conn, $query);
-    mysqli_stmt_bind_param($stmt, "ss", $doctor_id, $day_name);
+    mysqli_stmt_bind_param($stmt, "is", $doctor_id, $day_name);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
 
