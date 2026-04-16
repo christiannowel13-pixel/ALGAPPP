@@ -62,16 +62,38 @@ try {
         $appointment_counts[$date]++;
     }
 
-    // Working days (clinic hours or default Mon-Fri)
-    $working_days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'];
-    $clinic_settings = [];
-    $settings_query = "SELECT setting_key, setting_value FROM clinic_settings";
-    $settings_result = mysqli_query($conn, $settings_query);
-    while ($row = mysqli_fetch_assoc($settings_result)) {
-        $clinic_settings[$row['setting_key']] = json_decode($row['setting_value'], true) ?: [];
+    // Working days — prefer doctor's own schedule, fall back to clinic hours
+    $working_days = [];
+
+    // 1. Check doctor_schedules for this doctor's active schedule days
+    $ds_query = "SELECT DISTINCT day_of_week FROM doctor_schedules WHERE doctor_id = ? AND active = 1";
+    $ds_stmt = mysqli_prepare($conn, $ds_query);
+    mysqli_stmt_bind_param($ds_stmt, "i", $doctor_id);
+    mysqli_stmt_execute($ds_stmt);
+    $ds_result = mysqli_stmt_get_result($ds_stmt);
+    while ($ds_row = mysqli_fetch_assoc($ds_result)) {
+        $working_days[] = strtoupper($ds_row['day_of_week']);
     }
-    if (isset($clinic_settings['business_hours'])) {
-        $working_days = array_keys($clinic_settings['business_hours']);
+
+    // 2. Fall back to clinic business hours if no doctor-specific schedule
+    if (empty($working_days)) {
+        $bh_query = "SELECT setting_value FROM clinic_settings WHERE setting_key = 'business_hours' LIMIT 1";
+        $bh_result = mysqli_query($conn, $bh_query);
+        if ($bh_result && ($bh_row = mysqli_fetch_assoc($bh_result))) {
+            $business_hours = json_decode($bh_row['setting_value'], true);
+            if (is_array($business_hours)) {
+                foreach ($business_hours as $day => $hours) {
+                    if ($hours !== null) {
+                        $working_days[] = strtoupper($day);
+                    }
+                }
+            }
+        }
+    }
+
+    // 3. Default Mon-Fri if nothing found
+    if (empty($working_days)) {
+        $working_days = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY'];
     }
 
     echo json_encode([
