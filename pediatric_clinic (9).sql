@@ -249,6 +249,30 @@ CREATE TABLE `doctor_availability` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `doctor_availability`
+--
+
+INSERT INTO `doctor_availability` (`id`, `doctor_id`, `day_of_week`, `specific_date`, `start_time`, `end_time`, `slot_duration`, `max_patients`, `availability_type`, `reason`, `is_all_day`, `active`, `created_at`, `updated_at`) VALUES
+(1, 2, 'MONDAY', NULL, '08:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(2, 2, 'TUESDAY', NULL, '08:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(3, 2, 'WEDNESDAY', NULL, '08:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(4, 2, 'THURSDAY', NULL, '08:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(5, 2, 'FRIDAY', NULL, '08:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(6, 2, 'SATURDAY', NULL, '09:00:00', '13:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(7, 3, 'MONDAY', NULL, '09:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(8, 3, 'TUESDAY', NULL, '09:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(9, 3, 'WEDNESDAY', NULL, '09:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(10, 3, 'THURSDAY', NULL, '09:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(11, 3, 'FRIDAY', NULL, '09:00:00', '17:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(12, 3, 'SATURDAY', NULL, '09:00:00', '13:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(13, 4, 'MONDAY', NULL, '08:00:00', '16:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(14, 4, 'TUESDAY', NULL, '08:00:00', '16:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(15, 4, 'WEDNESDAY', NULL, '08:00:00', '16:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(16, 4, 'THURSDAY', NULL, '08:00:00', '16:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(17, 4, 'FRIDAY', NULL, '08:00:00', '16:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(18, 4, 'SATURDAY', NULL, '09:00:00', '13:00:00', 30, 10, 'RECURRING', NULL, 0, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14');
+
 -- --------------------------------------------------------
 
 --
@@ -267,6 +291,30 @@ CREATE TABLE `doctor_schedules` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `doctor_schedules`
+--
+
+INSERT INTO `doctor_schedules` (`id`, `doctor_id`, `day_of_week`, `start_time`, `end_time`, `slot_duration`, `max_patients`, `active`, `created_at`, `updated_at`) VALUES
+(1, 2, 'MONDAY', '08:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(2, 2, 'TUESDAY', '08:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(3, 2, 'WEDNESDAY', '08:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(4, 2, 'THURSDAY', '08:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(5, 2, 'FRIDAY', '08:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(6, 2, 'SATURDAY', '09:00:00', '13:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(7, 3, 'MONDAY', '09:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(8, 3, 'TUESDAY', '09:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(9, 3, 'WEDNESDAY', '09:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(10, 3, 'THURSDAY', '09:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(11, 3, 'FRIDAY', '09:00:00', '17:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(12, 3, 'SATURDAY', '09:00:00', '13:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(13, 4, 'MONDAY', '08:00:00', '16:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(14, 4, 'TUESDAY', '08:00:00', '16:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(15, 4, 'WEDNESDAY', '08:00:00', '16:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(16, 4, 'THURSDAY', '08:00:00', '16:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(17, 4, 'FRIDAY', '08:00:00', '16:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14'),
+(18, 4, 'SATURDAY', '09:00:00', '13:00:00', 30, 10, 1, '2026-03-13 00:10:14', '2026-03-13 00:10:14');
 
 -- --------------------------------------------------------
 
@@ -1009,13 +1057,13 @@ ALTER TABLE `developmental_milestones`
 -- AUTO_INCREMENT for table `doctor_availability`
 --
 ALTER TABLE `doctor_availability`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `doctor_schedules`
 --
 ALTER TABLE `doctor_schedules`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `growth_records`
